@@ -1,0 +1,15 @@
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /password
+Disallow: /email
+Disallow: /manage-cnd-portal
+Disallow: /*?sort=
+Disallow: /*?price_min=
+Disallow: /*?price_max=
+Disallow: /*?scent_family=
+
+Sitemap: https://nocturne.eu/sitemap.xml

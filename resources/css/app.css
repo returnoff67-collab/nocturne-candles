@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@source "../views";
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('/fonts/cormorant/cormorant-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('/fonts/cormorant/cormorant-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/manrope/manrope-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/manrope/manrope-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('/fonts/manrope/manrope-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --color-bg: #FFF9FA;
+    --color-surface: #FBEFF2;
+    --color-pale: #F6DDE3;
+    --color-powder: #EBC3CD;
+    --color-accent: #C9879A;
+    --color-accent-hover: #B06F83;
+    --color-ink: #3B2F33;
+    --color-muted: #7A6A70;
+    --color-line: #EADADF;
+    --color-success: #6E9E7E;
+    --color-danger: #C2565B;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background-color: #FFF9FA;
+        color: #3B2F33;
+        font-family: var(--font-sans);
+    }
+    h1, h2, h3, h4 {
+        font-family: var(--font-serif);
+        letter-spacing: -0.01em;
+    }
+}

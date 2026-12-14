@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: nocturne-candles
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: Nocturne
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: ADMIN_PATH
+        value: manage-cnd-portal
+      - key: INITIAL_ADMIN_EMAIL
+        value: admin@nocturne.eu
+      - key: INITIAL_ADMIN_PASSWORD
+        value: ChangeMe123!
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log
