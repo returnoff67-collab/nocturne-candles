@@ -3,16 +3,18 @@ set -e
 
 cd /var/www/html
 
+mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs storage/app/private/invoices bootstrap/cache
+
 # Ensure SQLite database exists when using sqlite
 if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
     mkdir -p database
     touch database/database.sqlite
-    chown www-data:www-data database/database.sqlite
+    chown -R www-data:www-data database
 fi
 
-# Generate APP_KEY if not provided via environment
-if [ -z "${APP_KEY}" ]; then
-    php artisan key:generate --force --no-interaction
+# Ensure APP_KEY is a valid Laravel base64 key
+if [ -z "${APP_KEY}" ] || [[ "${APP_KEY}" != base64:* ]]; then
+    export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
 fi
 
 # Recreate storage symlink cleanly

@@ -11,8 +11,10 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      - key: APP_URL
+        value: https://nocturne-candles.onrender.com
       - key: APP_KEY
-        generateValue: true
+        value: base64:5AVoXDF8zUfJDfC7kv0/SfSie+qV7XV7ydxw7jVm7sw=
       - key: ADMIN_PATH
         value: manage-cnd-portal
       - key: INITIAL_ADMIN_EMAIL

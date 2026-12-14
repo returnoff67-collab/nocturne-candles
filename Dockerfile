@@ -2,11 +2,11 @@ FROM php:8.4-apache
 
 # Install system dependencies & PHP extensions
 RUN apt-get update && apt-get install -y \
-    git unzip curl libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+    git unzip curl pkg-config libonig-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
     libwebp-dev libicu-dev libzip-dev libsqlite3-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) \
-        pdo_mysql pdo_sqlite mbstring intl gd zip bcmath exif opcache \
+        pdo_mysql intl gd zip bcmath exif opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
@@ -15,6 +15,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+ENV COMPOSER_ALLOW_SUPERUSER=1
 
 WORKDIR /var/www/html
 
@@ -26,13 +27,14 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache/data storage/logs storage/app/private/invoices bootstrap/cache \
+    && composer install --no-dev --optimize-autoloader --no-interaction \
     && npm ci && npm run build \
     && rm -rf node_modules \
     && chown -R www-data:www-data storage bootstrap/cache
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 80
 
