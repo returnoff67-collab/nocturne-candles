@@ -27,7 +27,7 @@
                         @if($summary['wholesale_eligible'])
                             <span class="text-success font-medium">{{ __('messages.cart_wholesale_active') }}</span>
                         @else
-                            {{ __('messages.cart_wholesale_add_more', ['amount' => number_format($summary['amount_to_wholesale'], 2), 'currency' => $summary['currency']]) }}
+                            {!! __('messages.cart_wholesale_add_more', ['amount' => e(number_format($summary['amount_to_wholesale'], 2)), 'currency' => e($summary['currency'])]) !!}
                         @endif
                     </div>
                 </div>

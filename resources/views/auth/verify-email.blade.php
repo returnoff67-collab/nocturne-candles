@@ -6,7 +6,7 @@
     <div class="bg-white border border-powder rounded-2xl p-8 text-center space-y-4">
         <h1 class="font-serif text-3xl font-semibold">{{ __('messages.auth_verify_title') }}</h1>
         <p class="text-sm text-muted leading-relaxed">
-            {{ __('messages.auth_verify_desc', ['email' => auth()->user()->email]) }}
+            {!! __('messages.auth_verify_desc', ['email' => e(auth()->user()->email)]) !!}
         </p>
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf

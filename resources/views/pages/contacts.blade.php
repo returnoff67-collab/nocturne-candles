@@ -39,7 +39,7 @@
                 <textarea name="message" rows="4" required placeholder="{{ __('messages.page_your_message') }}" class="w-full px-3.5 py-2.5 rounded-xl bg-bg border border-line"></textarea>
                 <label class="flex items-start gap-2 text-xs text-muted">
                     <input type="checkbox" name="consent" value="1" required class="mt-0.5 accent-accent">
-                    <span>{{ __('messages.page_privacy_consent', ['privacy' => route('legal.show', 'privacy')]) }}</span>
+                    <span>{!! __('messages.page_privacy_consent', ['privacy' => e(route('legal.show', 'privacy'))]) !!}</span>
                 </label>
                 <button type="submit" class="px-6 py-3 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition">{{ __('messages.page_send_btn') }}</button>
             </form>

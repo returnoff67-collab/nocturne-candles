@@ -32,31 +32,49 @@ class NocturneRequirementsTest extends TestCase
             }
         }
 
-        // Verify 40 products, numeric SKUs, 13-digit EANs, and unique media
-        $this->assertEquals(40, Product::count());
-        $this->assertEquals(40, ProductVariant::count());
+        // Verify 44 products, numeric SKUs, 13-digit EANs, prices 19–50 EUR, 45 EUR candles, and unique media
+        $this->assertEquals(44, Product::count());
+        $this->assertEquals(44, ProductVariant::count());
 
         ProductVariant::all()->each(function (ProductVariant $v) {
             $this->assertMatchesRegularExpression('/^NC-\d{4}$/', $v->sku);
             $this->assertMatchesRegularExpression('/^\d{13}$/', (string) $v->ean);
-            $this->assertGreaterThan(0, (float) $v->retail_price);
+            $this->assertGreaterThanOrEqual(19.0, (float) $v->retail_price, "SKU {$v->sku} price below 19 EUR");
+            $this->assertLessThanOrEqual(50.0, (float) $v->retail_price, "SKU {$v->sku} price above 50 EUR");
             $this->assertGreaterThan(0, (int) $v->stock);
         });
 
-        Product::all()->each(function (Product $p) {
+        $this->assertGreaterThanOrEqual(4, ProductVariant::where('retail_price', 45.0)->count(), 'Expected at least 4 candles priced at 45 EUR');
+
+        Product::with(['categories', 'variants'])->get()->each(function (Product $p) {
             $this->assertNotNull($p->primaryImageUrl('medium'), "Product {$p->name} missing gallery image");
-            $text = $p->name . $p->description . $p->notes_top . $p->notes_heart . $p->notes_base . $p->scent_family . $p->wax_type . $p->wick_type . $p->container_type . $p->country . $p->manufacturer . $p->safety_text;
+            $catText = $p->categories->pluck('name')->implode(' ');
+            $varText = $p->variants->pluck('name')->implode(' ');
+            $text = $p->name . $p->description . $p->notes_top . $p->notes_heart . $p->notes_base . $p->scent_family . $p->wax_type . $p->wick_type . $p->container_type . $p->country . $p->manufacturer . $p->safety_text . $catText . $varText;
             $this->assertDoesNotMatchRegularExpression('/[А-Яа-яЁё]/u', $text, "Cyrillic text found in product {$p->name}");
         });
+
+        // Verify no uninterpolated placeholders or legacy Belarusian labels on storefront pages
+        foreach (['/', '/catalog', '/catalog/candles-in-glass/nocturne-grand-reserve-oud', '/delivery', '/payment', '/wholesale'] as $uri) {
+            $resp = $this->get($uri);
+            $resp->assertStatus(200);
+            $body = $resp->getContent();
+            foreach (['%amount%', '%currency%', '%n%', 'UNP/INN', 'UNP / INN', 'OKED'] as $bad) {
+                $this->assertStringNotContainsString($bad, $body, "Found '{$bad}' on {$uri}");
+            }
+        }
 
         // Verify 29 kg postal parcel weight limit
         $this->assertEquals('29', \App\Models\Setting::get('post_max_parcel_weight_kg'));
         $this->get('/delivery')->assertStatus(200)->assertSee('29 kg');
 
-        // Verify header has logo and does not duplicate brand name span
+        // Verify header has logo exactly once and does not duplicate brand name
         $homeHtml = $this->get('/')->getContent();
-        $this->assertStringContainsString('/storage/brand/logo.png', $homeHtml);
-        $this->assertStringNotContainsString('<span class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Nocturne</span>', $homeHtml);
+        $this->assertEquals(1, preg_match('/<header\b[^>]*>(.*?)<\/header>/s', $homeHtml, $headerMatch));
+        $headerHtml = $headerMatch[1];
+        $this->assertEquals(1, substr_count($headerHtml, '/storage/brand/logo.png'));
+        $headerTextOnly = trim(preg_replace('/\s+/', ' ', strip_tags($headerHtml)));
+        $this->assertStringNotContainsString('Nocturne', $headerTextOnly);
 
         // Verify admin panel is forced to Russian locale
         $login = $this->get('/manage-cnd-portal/login');

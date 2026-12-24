@@ -56,7 +56,7 @@
             <div class="sm:col-span-2">
                 <label class="flex items-start gap-2 text-xs text-muted">
                     <input type="checkbox" name="consent" value="1" required class="mt-0.5 accent-accent">
-                    <span>{{ __('messages.page_privacy_consent', ['privacy' => route('legal.show', 'privacy')]) }}</span>
+                    <span>{!! __('messages.page_privacy_consent', ['privacy' => e(route('legal.show', 'privacy'))]) !!}</span>
                 </label>
             </div>
             <div class="sm:col-span-2">

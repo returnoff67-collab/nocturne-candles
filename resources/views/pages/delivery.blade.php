@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
     <h1 class="font-serif text-4xl font-semibold">{{ __('messages.page_delivery_title') }}</h1>
-    <p class="text-muted">{{ __('messages.page_delivery_sub', ['amount' => $freeThreshold, 'currency' => $currency]) }}</p>
+    <p class="text-muted">{!! __('messages.page_delivery_sub', ['amount' => e($freeThreshold), 'currency' => e($currency)]) !!}</p>
 
     <div class="p-4 rounded-2xl bg-surface border border-powder text-sm text-ink">
         <strong>Postal Delivery Weight Limit:</strong> Maximum weight per parcel for postal delivery across Europe is <strong>{{ $maxParcelWeight }} kg</strong>. Heavier wholesale orders are automatically split into multiple parcels or shipped via pallet freight.

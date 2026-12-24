@@ -65,7 +65,7 @@
 
             <label class="flex items-start gap-2 text-xs text-muted">
                 <input type="checkbox" name="consent" value="1" required class="mt-0.5 accent-accent">
-                <span>{{ __('messages.auth_consent', ['privacy' => route('legal.show', 'privacy')]) }}</span>
+                <span>{!! __('messages.auth_consent', ['privacy' => e(route('legal.show', 'privacy'))]) !!}</span>
             </label>
 
             <button type="submit" class="w-full py-3 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition">{{ __('messages.auth_register_btn') }}</button>

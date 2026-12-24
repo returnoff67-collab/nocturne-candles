@@ -66,7 +66,7 @@
                 <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">{{ $product->name }}</h1>
                 <div class="text-xs text-muted mt-2 flex flex-wrap gap-4">
                     <span>{{ __('messages.catalog_product_sku') }} <strong class="text-ink" x-text="current?.sku || '—'"></strong></span>
-                    <span x-show="current && current.stock > 0" class="text-success font-medium">{{ __('messages.catalog_product_in_stock', ['n' => '<span x-text="current?.stock"></span>']) }}</span>
+                    <span x-show="current && current.stock > 0" class="text-success font-medium">{!! __('messages.catalog_product_in_stock', ['n' => '<span x-text="current?.stock"></span>']) !!}</span>
                     <span x-show="!current || current.stock <= 0" class="text-danger font-medium">{{ __('messages.catalog_product_out_of_stock') }}</span>
                 </div>
             </div>
@@ -130,7 +130,7 @@
                     <button type="submit" class="flex-1 px-6 py-3 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent-hover transition">{{ __('messages.catalog_product_add') }}</button>
                 </div>
                 <div class="text-xs text-muted" x-show="current && current.pack_qty > 1">
-                    {{ __('messages.catalog_product_pack_multiple', ['n' => '<strong class="text-ink" x-text="current?.pack_qty"></strong>']) }}
+                    {!! __('messages.catalog_product_pack_multiple', ['n' => '<strong class="text-ink" x-text="current?.pack_qty"></strong>']) !!}
                 </div>
             </form>
 

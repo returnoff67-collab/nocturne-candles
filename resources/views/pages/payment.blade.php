@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
     <h1 class="font-serif text-4xl font-semibold">{{ __('messages.page_payment_title') }}</h1>
-    <p class="text-muted">{{ __('messages.page_payment_sub', ['currency' => $currency, 'days' => $paymentDays]) }}</p>
+    <p class="text-muted">{!! __('messages.page_payment_sub', ['currency' => e($currency), 'days' => e($paymentDays)]) !!}</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @foreach($methods as $m)
             <div class="bg-white border border-line rounded-2xl p-6 {{ empty($m['enabled']) ? 'opacity-60' : '' }}">

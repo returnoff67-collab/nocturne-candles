@@ -169,11 +169,11 @@
             <div class="space-y-2 text-xs text-muted">
                 <label class="flex items-start gap-2">
                     <input type="checkbox" name="accept_offer" value="1" required class="mt-0.5 accent-accent">
-                    <span>{{ __('messages.checkout_accept_offer', ['offer' => route('legal.show', 'offer'), 'wholesale' => route('legal.show', 'wholesale-terms')]) }}</span>
+                    <span>{!! __('messages.checkout_accept_offer', ['offer' => e(route('legal.show', 'offer')), 'wholesale' => e(route('legal.show', 'wholesale-terms'))]) !!}</span>
                 </label>
                 <label class="flex items-start gap-2">
                     <input type="checkbox" name="accept_privacy" value="1" required class="mt-0.5 accent-accent">
-                    <span>{{ __('messages.checkout_accept_privacy', ['privacy' => route('legal.show', 'privacy')]) }}</span>
+                    <span>{!! __('messages.checkout_accept_privacy', ['privacy' => e(route('legal.show', 'privacy'))]) !!}</span>
                 </label>
             </div>
 

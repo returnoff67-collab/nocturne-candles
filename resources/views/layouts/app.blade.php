@@ -126,7 +126,7 @@
         @if(! auth()->user()->hasVerifiedEmail())
             <div class="bg-pale border-b border-powder text-ink text-sm">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                    <span>{{ __('messages.verify_banner', ['email' => auth()->user()->email]) }}</strong></span>
+                    <span>{{ __('messages.verify_banner', ['email' => auth()->user()->email]) }}</span>
                     <form method="POST" action="{{ route('verification.send') }}">
                         @csrf
                         <button type="submit" class="px-3 py-1 rounded-lg bg-accent text-white text-xs font-medium hover:bg-accent-hover transition">{{ __('messages.resend_confirmation') }}</button>
