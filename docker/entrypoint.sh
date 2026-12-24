@@ -24,7 +24,7 @@ php artisan storage:link
 # Run migrations and seeders
 php artisan migrate --force
 php artisan db:seed --class=SettingsSeeder --force
-php artisan db:seed --class=ProductSeeder --force
+php -d memory_limit=384M artisan db:seed --class=ProductSeeder --force
 php artisan seo:sitemap
 
 # Cache config, routes, views

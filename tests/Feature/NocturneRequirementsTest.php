@@ -54,12 +54,41 @@ class NocturneRequirementsTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/[А-Яа-яЁё]/u', $text, "Cyrillic text found in product {$p->name}");
         });
 
-        // Verify no uninterpolated placeholders or legacy Belarusian labels on storefront pages
-        foreach (['/', '/catalog', '/catalog/candles-in-glass/nocturne-grand-reserve-oud', '/delivery', '/payment', '/wholesale'] as $uri) {
+        // Verify no uninterpolated %placeholder% strings exist in English or Russian language files
+        foreach (['lang/en/messages.php', 'lang/ru/messages.php'] as $langFile) {
+            $rawLang = file_get_contents(base_path($langFile));
+            $this->assertDoesNotMatchRegularExpression('/%[a-zA-Z_]+%/', $rawLang, "Found raw %placeholder% in {$langFile}");
+        }
+
+        // Verify all 44 product JPG files are high-res photos (>50KB, no cartoon placeholders)
+        $jpgFiles = glob(storage_path('app/public/products/*.jpg'));
+        $this->assertCount(44, $jpgFiles);
+        foreach ($jpgFiles as $jpgPath) {
+            $this->assertGreaterThan(50000, filesize($jpgPath), 'Placeholder image detected: ' . basename($jpgPath));
+        }
+
+        // Verify no uninterpolated placeholders or legacy Belarusian labels on storefront and all 8 category pages
+        $pagesToCheck = [
+            '/',
+            '/catalog',
+            '/catalog/candles-in-glass',
+            '/catalog/candles-in-ceramics-and-concrete',
+            '/catalog/molded-and-decorative-candles',
+            '/catalog/tealights-for-horeca',
+            '/catalog/mini-candles-for-hotels',
+            '/catalog/gift-sets',
+            '/catalog/accessories',
+            '/catalog/seasonal-collections',
+            '/catalog/candles-in-glass/nocturne-grand-reserve-oud',
+            '/delivery',
+            '/payment',
+            '/wholesale',
+        ];
+        foreach ($pagesToCheck as $uri) {
             $resp = $this->get($uri);
             $resp->assertStatus(200);
             $body = $resp->getContent();
-            foreach (['%amount%', '%currency%', '%n%', 'UNP/INN', 'UNP / INN', 'OKED'] as $bad) {
+            foreach (['%count%', '%amount%', '%currency%', '%n%', 'UNP/INN', 'UNP / INN', 'OKED'] as $bad) {
                 $this->assertStringNotContainsString($bad, $body, "Found '{$bad}' on {$uri}");
             }
         }

@@ -188,7 +188,7 @@ class ProductSeeder extends Seeder
                 $imageFullPath = storage_path('app/public/products/' . $imageFile);
                 if (file_exists($imageFullPath)) {
                     $existingMedia = $product->getFirstMedia('gallery');
-                    if (! $existingMedia || $existingMedia->file_name !== $imageFile) {
+                    if (! $existingMedia || $existingMedia->file_name !== $imageFile || (int) $existingMedia->size !== (int) filesize($imageFullPath)) {
                         $product->clearMediaCollection('gallery');
                         try {
                             $product->addMedia($imageFullPath)
